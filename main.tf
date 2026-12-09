@@ -16,5 +16,14 @@ resource "aws_ec2_capacity_reservation" "ec2_capacity_reservations" {
   tags                    = each.value.tags
   tags_all                = each.value.tags_all
   tenancy                 = each.value.tenancy
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
